@@ -35,20 +35,28 @@
 	];
 
 	let team: {name: string, image: string, description: string, short_description: string}[] = $state([]);
-
 	let carousel_images: string[] = $state([]);
-	const carousel_speed = 0.7;
+
 	let row: HTMLUListElement;
 	let animationFrame: any;
+	let lastFrame = 0;
 
+	const carousel_speed = 42;
 	const sponsor_dev = 10;
 
-	function animate() {
+	function animate(timestamp: number) {
 		if (row) {
-			row.scrollLeft += carousel_speed;
+			if (lastFrame) {
+				const width = row.scrollWidth / 2;
+				const delta = Math.min(timestamp - lastFrame, 50);
 
-			if (row.scrollLeft >= row.scrollWidth / 2)
-				row.scrollLeft = 0;
+				row.scrollLeft += carousel_speed * delta / 1000;
+
+				if (row.scrollLeft >= width)
+					row.scrollLeft = 0;
+			}
+
+			lastFrame = timestamp;
 		}
 
 		animationFrame = requestAnimationFrame(animate);
@@ -86,7 +94,7 @@
 
 			await tick();
 
-			row.scrollLeft = 1000;
+			row.scrollLeft = row.scrollWidth / 4;
 			animationFrame = requestAnimationFrame(animate);
 		}
 
