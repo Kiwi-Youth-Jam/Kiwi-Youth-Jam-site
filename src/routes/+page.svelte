@@ -41,6 +41,8 @@
 	let row: HTMLUListElement;
 	let animationFrame: any;
 
+	const sponsor_dev = 10;
+
 	function animate() {
 		if (row) {
 			row.scrollLeft += carousel_speed;
@@ -56,12 +58,25 @@
 		async function init() {
 			const query_dir = await fetch(`${CDN_URL}/carousel?ls`);
 			const query_json = await query_dir.json();
+			const files = query_json.files.length;
 
 			for (let image of query_json.files) {
 				if (image.ext !== 'jpg')
 					continue;
 
 				carousel_images.push(`${CDN_URL}/carousel/${image.href}`);
+			}
+
+			const sponsors_dir = await fetch(`${CDN_URL}/carousel/sponsors?ls`);
+			const sponsors_json = await sponsors_dir.json();
+			const sponsors = sponsors_json.files.length;
+
+			for (let image of sponsors_json.files) {
+				if (image.ext !== 'jpg')
+					continue;
+
+				for (let i = 0; i <= (files/sponsor_dev)/sponsors; i++)
+					carousel_images.push(`${CDN_URL}/carousel/sponsors/${image.href}`);
 			}
 
 			carousel_images = shuffle(carousel_images);
@@ -71,7 +86,7 @@
 
 			await tick();
 
-			row.scrollLeft = 150;
+			row.scrollLeft = 1000;
 			animationFrame = requestAnimationFrame(animate);
 		}
 
@@ -129,7 +144,7 @@
 	    <h2 class="text-5xl font-display text-center">What is Kiwi Youth Jam?</h2>
 		<br>
 
-        <p class="font-bold mb-8">
+        <p class="font-bold mb-8 text-center">
             Kiwi Youth Jam is an organisation, founded in Wellington, New Zealand that runs events to help young
             people across New Zealand get learn or hone their game development skills. The name, Kiwi Youth Jam, refers to the primary kind of event we run, that being a game jam.
 			A game jam is an event where people compete in teams or solo
