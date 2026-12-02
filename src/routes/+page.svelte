@@ -23,6 +23,7 @@
 		return array;
 	}
 
+	// ??, thx B Dog
 	const iconPositions = [
 		{ y: 'top-1/4', x: 'left-1/8' },
 		{ y: 'top-1/8', x: 'left-1/4' },
@@ -42,14 +43,15 @@
 	let lastFrame = 0;
 
 	const carousel_speed = 42;
-	const sponsor_dev = 10;
 
 	function animate(timestamp: number) {
 		if (row) {
 			if (lastFrame) {
+				// Animate
 				const width = row.scrollWidth / 2;
 				const delta = Math.min(timestamp - lastFrame, 50);
 
+				// This is a really bad way to do this
 				row.scrollLeft += carousel_speed * delta / 1000;
 
 				if (row.scrollLeft >= width)
@@ -64,10 +66,13 @@
 
 	onMount(() => {
 		async function init() {
+			// Fetch carousel images from the carousel folder
 			const query_dir = await fetch(`${CDN_URL}/carousel?ls`);
 			const query_json = await query_dir.json();
-			const files = query_json.files.length;
 
+			const sponsor_gap = Math.round(window.screen.width/320);
+
+			// Add valid links to images array
 			for (let image of query_json.files) {
 				if (image.ext !== 'jpg')
 					continue;
@@ -75,25 +80,25 @@
 				carousel_images.push(`${CDN_URL}/carousel/${image.href}`);
 			}
 
-			const sponsors_dir = await fetch(`${CDN_URL}/carousel/sponsors?ls`);
-			const sponsors_json = await sponsors_dir.json();
-			const sponsors = sponsors_json.files.length;
-
-			for (let image of sponsors_json.files) {
-				if (image.ext !== 'jpg')
-					continue;
-
-				for (let i = 0; i <= (files/sponsor_dev)/sponsors; i++)
-					carousel_images.push(`${CDN_URL}/carousel/sponsors/${image.href}`);
-			}
-
+			// Shuffle array
 			carousel_images = shuffle(carousel_images);
 
+			// Fetch sponsors for the carousel from the sponsors folder
+			const sponsors_dir = await fetch(`${CDN_URL}/carousel/sponsors?ls`);
+			const sponsors_json = await sponsors_dir.json();
+			const sponsors = sponsors_json.files;
+
+			// Calculate where to place a random image from said sponsors folder.
+			for (let j = 0; j <= sponsor_gap; j++)
+				carousel_images.splice(j*sponsor_gap, 0, `${CDN_URL}/carousel/sponsors/${sponsors[Math.round(Math.random() * (sponsors.length - 1))].href}`);
+
+			// Fetch the team
 			const team_req = await fetch(`${CDN_URL}/pages/team.json`);
 			team = await team_req.json();
 
 			await tick();
 
+			// Start animation
 			row.scrollLeft = row.scrollWidth / 4;
 			animationFrame = requestAnimationFrame(animate);
 		}
