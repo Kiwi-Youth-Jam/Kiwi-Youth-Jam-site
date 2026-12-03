@@ -5,5 +5,6 @@ export const variables = defineEnvVars({
     ESP_DOCUMENT_ID: {},
     GOOGLE_REFRESH_TOKEN: {},
     GOOGLE_CLIENT_ID: {},
-    GOOGLE_CLIENT_SECRET: {}
+    GOOGLE_CLIENT_SECRET: {},
+    LISTMONK_SIGNUP_URL: { public: true }
 });

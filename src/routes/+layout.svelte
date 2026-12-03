@@ -3,6 +3,7 @@
 	import DropdownMenu from '$lib/components/DropdownMenu.svelte';
 	import DropdownMenuItem from '$lib/components/DropdownMenuItem.svelte';
 	import DropdownMenuMobile from '$lib/components/DropdownMenuMobile.svelte';
+	import { LISTMONK_SIGNUP_URL } from '$app/env/public';
 
 	import '../app.css';
 
@@ -117,7 +118,7 @@
         <div class="flex items-center">
             <button class="md:hidden font-display text-2xl p-2 hover:text-(--color-text-hovered) hover:dark:text-(--color-text-hovered-dark) transition" onclick={() => menuOpen = !menuOpen} aria-label="Toggle navigation menu" aria-expanded={menuOpen}>{menuOpen ? '✕' : '☰'}</button>
 
-            <button class="hidden md:block font-display text-l text-white p-3 hover:cursor-pointer hover:text-(--color-text-hovered) hover:dark:text-(--color-text-hovered-dark)">Sign Up</button>
+            <button onclick={() => {window.location.href=LISTMONK_SIGNUP_URL}} class="hidden md:block font-display text-l text-white p-3 hover:cursor-pointer hover:text-(--color-text-hovered) hover:dark:text-(--color-text-hovered-dark)">Sign Up</button>
         </div>
 	</div>
 
