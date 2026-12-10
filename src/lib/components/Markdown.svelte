@@ -57,4 +57,24 @@
         list-style-type: disc;
         padding-left: 1.5rem;
     }
+
+    .doc-content :global(a) {
+        color: #3b82f6;
+        text-decoration: underline;
+        text-decoration-color: #93c5fd;
+        text-underline-offset: 3px;
+        font-weight: 500;
+        transition: color 0.2s ease, text-decoration-color 0.2s ease;
+    }
+
+    .doc-content :global(a:hover) {
+        color: #1d4ed8;
+        text-decoration-color: #1d4ed8;
+    }
+
+    .doc-content :global(a:focus-visible) {
+        outline: 2px solid #3b82f6;
+        outline-offset: 3px;
+        border-radius: 2px;
+    }
 </style>
