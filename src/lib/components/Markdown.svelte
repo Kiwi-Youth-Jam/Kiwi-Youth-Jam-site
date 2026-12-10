@@ -22,7 +22,7 @@
     let html = $derived(unified().use(remarkParse).use(remarkRehype, { allowDangerousHtml: true }).use(rehypeRaw).use(rehypeSanitize, rehypeSchema).use(rehypeStringify).process(md).then(result => String(result)));
 </script>
 
-<section class="{className} flex flex-col doc-content">
+<section class="{className} doc-content">
     {#await html}
         <span>Loading...</span>
     {:then content}
@@ -56,10 +56,6 @@
     .doc-content :global(ul) {
         list-style-type: disc;
         padding-left: 1.5rem;
-    }
-
-    .doc-content :global(p) {
-        margin: revert;
     }
 
     .doc-content :global(a) {
