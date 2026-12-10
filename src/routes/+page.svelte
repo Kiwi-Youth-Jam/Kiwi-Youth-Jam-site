@@ -89,8 +89,9 @@
 			const sponsors = sponsors_json.files;
 
 			// Calculate where to place a random image from said sponsors folder.
-			for (let j = 0; j <= sponsor_gap; j++)
-				carousel_images.splice(j*sponsor_gap, 0, `${CDN_URL}/carousel/sponsors/${sponsors[Math.round(Math.random() * (sponsors.length - 1))].href}`);
+			if (sponsors.length)
+				for (let j = 0; j <= sponsor_gap; j++)
+					carousel_images.splice(j*sponsor_gap, 0, `${CDN_URL}/carousel/sponsors/${sponsors[Math.round(Math.random() * (sponsors.length - 1))].href}`);
 
 			// Fetch the team
 			const team_req = await fetch(`${CDN_URL}/pages/team.json`);
