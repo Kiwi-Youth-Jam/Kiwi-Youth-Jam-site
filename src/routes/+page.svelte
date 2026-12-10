@@ -41,26 +41,30 @@
 	let row: HTMLUListElement;
 	let animationFrame: any;
 	let lastFrame = 0;
+	let offset = 0;
 
 	const carousel_speed = 42;
 
 	function animate(timestamp: number) {
-		if (row) {
-			if (lastFrame) {
-				// Animate
-				const width = row.scrollWidth / 2;
-				const delta = Math.min(timestamp - lastFrame, 50);
+		if (!row) {
+			animationFrame = requestAnimationFrame(animate);
 
-				// This is a really bad way to do this
-				row.scrollLeft += carousel_speed * delta / 1000;
-
-				if (row.scrollLeft >= width)
-					row.scrollLeft = 0;
-			}
-
-			lastFrame = timestamp;
+			return;
 		}
 
+		if (lastFrame) {
+			const delta = Math.min(timestamp - lastFrame, 50);
+			const width = row.scrollWidth / 2;
+
+			offset += carousel_speed * delta / 1000;
+
+			if (offset >= width)
+				offset -= width;
+
+			row.style.transform = `translate3d(${-offset}px, 0, 0)`;
+		}
+
+		lastFrame = timestamp;
 		animationFrame = requestAnimationFrame(animate);
 	}
 
@@ -100,7 +104,9 @@
 			await tick();
 
 			// Start animation
-			row.scrollLeft = row.scrollWidth / 4;
+			offset = 0;
+			lastFrame = 0;
+
 			animationFrame = requestAnimationFrame(animate);
 		}
 
@@ -110,12 +116,18 @@
 </script>
 
 <style>
-	.carousel {
-		width: 100%;
-	}
-
 	.carousel-row::-webkit-scrollbar {
 		display: none;
+	}
+
+	.carousel {
+		width: 100%;
+		overflow: hidden;
+	}
+
+	.carousel-row {
+		will-change: transform;
+		transform: translate3d(0, 0, 0);
 	}
 
 	.carousel [class*="mask-image"] {
@@ -145,7 +157,7 @@
 
 <section class="carousel overflow-hidden w-full flex flex-col justify-center [--tile-w:clamp(220px,28vw,300px)] max-sm:[--tile-w:clamp(180px,60vw,240px)]">
 	<div class="[mask-image:linear-gradient(90deg,transparent,#000_4%,#000_96%,transparent)]">
-		<ul bind:this={row} aria-label="Scrolling carousel" class="carousel-row list-none flex gap-2 overflow-x-auto py-[34px] px-[clamp(16px,5vw,48px)] m-0 [scrollbar-width:none] focus-visible:outline-none">
+		<ul bind:this={row} aria-label="Scrolling carousel" class="carousel-row list-none flex w-max gap-2 overflow-visible py-[34px] px-[clamp(16px,5vw,48px)] m-0 [scrollbar-width:none] focus-visible:outline-none">
 			{#each [...carousel_images, ...carousel_images] as image}
 				<CaruoselImage image={image} />
 			{/each}
