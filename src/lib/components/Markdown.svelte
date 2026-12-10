@@ -58,6 +58,10 @@
         padding-left: 1.5rem;
     }
 
+    .doc-content :global(p) {
+        margin: revert;
+    }
+
     .doc-content :global(a) {
         color: #3b82f6;
         text-decoration: underline;
