@@ -2,6 +2,7 @@
 	import favicon from '$lib/assets/favicon.svg';
     import { onMount, tick } from 'svelte';
 
+	import Markdown from '$lib/components/Markdown.svelte';
 	import CaruoselImage from '$lib/components/CaruoselImage.svelte';
 
 	import Grid from '$lib/components/Grid.svelte';
@@ -37,6 +38,7 @@
 
 	let team: {name: string, image: string, description: string, short_description: string}[] = $state([]);
 	let carousel_images: string[] = $state([]);
+	let small_desc: string = $state("");
 
 	let row: HTMLUListElement;
 	let animationFrame: any;
@@ -100,6 +102,9 @@
 			// Fetch the team
 			const team_req = await fetch(`${CDN_URL}/pages/team.json`);
 			team = await team_req.json();
+
+			const small_desc_req = await fetch(`${CDN_URL}/pages/small_desc.md`);
+			small_desc = await small_desc_req.text();
 
 			await tick();
 
@@ -170,11 +175,7 @@
 	    <h2 class="text-5xl font-display text-center">What is Kiwi Youth Jam?</h2>
 		<br>
 
-        <p class="font-bold mb-8 text-center">
-            Kiwi Youth Jam is an organisation, founded in Wellington, New Zealand that runs events to help young
-            people across New Zealand get learn or hone their game development skills. The name, Kiwi Youth Jam, refers to the primary kind of event we run, that being a game jam.
-			A game jam is an event where people compete in teams or solo
-        </p>
+        <Markdown md={small_desc} as="p" class="font-bold mb-8 text-center"></Markdown>
     </div>
 </section>
 
