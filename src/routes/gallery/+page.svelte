@@ -26,7 +26,7 @@
 <section id="gallery" class="py-8 flex flex-col items-center text-(--color-text-secondary) dark:text-(--color-text-secondary-dark)">
 	<Grid grid='grid-cols-2 min-[1000px]:grid-cols-3 min-[1920px]:grid-cols-5'>
 		{#each photos as photo}
-			<GridCard padding='py-1 px-2' image={photo} />
+			<GridCard as='a' padding='py-1 px-2' image={photo} />
 		{/each}
 	</Grid>
 </section>
