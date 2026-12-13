@@ -3,10 +3,12 @@
     import Header from '$lib/components/Header.svelte';
     import Markdown from '$lib/components/Markdown.svelte';
 
+    import { CDN_URL } from '$app/env/public';
+
     let md = $state('');
 
     onMount(async () => {
-        const md_req = await fetch('/api/get_esp?tab=2');
+        const md_req = await fetch(`${CDN_URL}/pages/safeguarding.md`);
         md = await md_req.text();
     });
 </script>
