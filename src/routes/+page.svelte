@@ -45,6 +45,8 @@
 	let lastFrame = 0;
 	let offset = 0;
 
+	// This is a really bad way to do things.
+	const inital_offset = 300;
 	const carousel_speed = 42;
 
 	function animate(timestamp: number) {
@@ -70,51 +72,34 @@
 		animationFrame = requestAnimationFrame(animate);
 	}
 
+	async function init() {
+		// Fetch carousel images from the carousel folder
+		const sponsor_gap = Math.round(window.screen.width/320);
+
+		const [query_dir, sponsors_dir, team_req, small_desc_req] = await Promise.all([fetch(`${CDN_URL}/carousel?ls`), fetch(`${CDN_URL}/carousel/sponsors?ls`), fetch(`${CDN_URL}/pages/team.json`), fetch(`${CDN_URL}/pages/small_desc.md`)]);
+		const [query_json, sponsors_json, team_data, small_desc_data] = await Promise.all([query_dir.json(), sponsors_dir.json(), team_req.json(), small_desc_req.text()]);
+		const sponsors = sponsors_json.files;
+		const images = query_json.files.filter((image: any) => image.ext === 'jpg').map((image: any) => `${CDN_URL}/carousel/${image.href}`);
+
+		team = team_data;
+		small_desc = small_desc_data;
+		carousel_images = shuffle(images);
+
+		// Calculate where to place a random image from the sponsors folder.
+		if (sponsors.length)
+			for (let j = 0; j <= sponsor_gap; j++)
+				carousel_images.splice(j*sponsor_gap, 0, `${CDN_URL}/carousel/sponsors/${sponsors[Math.round(Math.random() * (sponsors.length - 1))].href}`);
+
+		await tick();
+
+		// Start animation
+		offset = inital_offset;
+		lastFrame = 0;
+
+		animationFrame = requestAnimationFrame(animate);
+	}
+
 	onMount(() => {
-		async function init() {
-			// Fetch carousel images from the carousel folder
-			const query_dir = await fetch(`${CDN_URL}/carousel?ls`);
-			const query_json = await query_dir.json();
-
-			const sponsor_gap = Math.round(window.screen.width/320);
-
-			// Add valid links to images array
-			for (let image of query_json.files) {
-				if (image.ext !== 'jpg')
-					continue;
-
-				carousel_images.push(`${CDN_URL}/carousel/${image.href}`);
-			}
-
-			// Shuffle array
-			carousel_images = shuffle(carousel_images);
-
-			// Fetch sponsors for the carousel from the sponsors folder
-			const sponsors_dir = await fetch(`${CDN_URL}/carousel/sponsors?ls`);
-			const sponsors_json = await sponsors_dir.json();
-			const sponsors = sponsors_json.files;
-
-			// Calculate where to place a random image from said sponsors folder.
-			if (sponsors.length)
-				for (let j = 0; j <= sponsor_gap; j++)
-					carousel_images.splice(j*sponsor_gap, 0, `${CDN_URL}/carousel/sponsors/${sponsors[Math.round(Math.random() * (sponsors.length - 1))].href}`);
-
-			// Fetch the team
-			const team_req = await fetch(`${CDN_URL}/pages/team.json`);
-			team = await team_req.json();
-
-			const small_desc_req = await fetch(`${CDN_URL}/pages/small_desc.md`);
-			small_desc = await small_desc_req.text();
-
-			await tick();
-
-			// Start animation
-			offset = 0;
-			lastFrame = 0;
-
-			animationFrame = requestAnimationFrame(animate);
-		}
-
 		init();
 		return () => cancelAnimationFrame(animationFrame);
 	});
