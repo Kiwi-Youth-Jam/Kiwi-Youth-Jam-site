@@ -1,6 +1,6 @@
 import type { PageServerLoad } from './$types';
 import { CDN_URL } from '$app/env/public';
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 
 function shuffle(array: string[]) {
     let i = array.length, j, temp;
