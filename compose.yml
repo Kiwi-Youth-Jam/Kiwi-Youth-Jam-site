@@ -1,7 +1,7 @@
 services:
   kiwiyouthjam:
-    image: kiwiyouthjam:admin
-    container_name: kiwiyouthjam-admin
+    image: kiwiyouthjam:site
+    container_name: kiwiyouthjam
     restart: always
     ports:
       - "88:3000"
