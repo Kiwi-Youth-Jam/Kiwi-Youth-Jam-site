@@ -6,5 +6,5 @@ services:
     ports:
       - "88:3000"
     environment:
-      CDN_URL: 
-      LISTMONK_SIGNUP_URL: 
+      CDN_URL:
+      LISTMONK_SIGNUP_URL:
