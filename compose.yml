@@ -4,7 +4,7 @@ services:
     container_name: kiwiyouthjam
     restart: always
     ports:
-      - "88:3000"
+      - "80:3000"
     environment:
       CDN_URL:
       LISTMONK_SIGNUP_URL:
