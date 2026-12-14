@@ -51,7 +51,6 @@
 
 		new NavbarDropdown({text: "Events", navbarChildren: [
 			new NavbarLink({text: "Our past events", href: "/events"}),
-			new NavbarLink({text: "Schedule", href: "/schedule"}),
 			new NavbarLink({text: "Game Showcase", href: "/games"}),
 			new NavbarLink({text: "Gallery", href: "/gallery"})
 		]}),
