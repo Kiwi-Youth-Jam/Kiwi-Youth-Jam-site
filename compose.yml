@@ -1,0 +1,10 @@
+services:
+  kiwiyouthjam:
+    image: kiwiyouthjam:admin
+    container_name: kiwiyouthjam-admin
+    restart: always
+    ports:
+      - "88:3000"
+    environment:
+      CDN_URL: 
+      LISTMONK_SIGNUP_URL: 
