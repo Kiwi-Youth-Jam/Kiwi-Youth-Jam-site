@@ -1,6 +1,6 @@
 <script lang="ts">
 	import favicon from '$lib/assets/favicon.svg';
-    import { onMount, tick } from 'svelte';
+    import { onMount } from 'svelte';
 
 	import Markdown from '$lib/components/Markdown.svelte';
 	import CaruoselImage from '$lib/components/CaruoselImage.svelte';
@@ -8,21 +8,10 @@
 	import Grid from '$lib/components/Grid.svelte';
 	import GridCard from '$lib/components/GridCard.svelte';
 
-	import { CDN_URL, LISTMONK_SIGNUP_URL } from '$app/env/public';
+	import { LISTMONK_SIGNUP_URL } from '$app/env/public';
+	import type { PageData } from './$types';
 
-	function shuffle(array: string[]) {
-		let i = array.length, j, temp;
-
-		while (--i > 0) {
-			j = Math.floor(Math.random() * (i + 1));
-
-			temp = array[j];
-			array[j] = array[i];
-			array[i] = temp;
-		}
-
-		return array;
-	}
+	let { data }: { data: PageData } = $props();
 
 	// ??, thx B Dog
 	const iconPositions = [
@@ -35,10 +24,6 @@
 		{ y: 'top-3/4', x: 'right-1/8' },
 		{ y: 'top-7/8', x: 'right-1/4' }
 	];
-
-	let team: {name: string, image: string, description: string, short_description: string}[] = $state([]);
-	let carousel_images: string[] = $state([]);
-	let small_desc: string = $state("");
 
 	let row: HTMLUListElement;
 	let animationFrame: any;
@@ -72,35 +57,11 @@
 		animationFrame = requestAnimationFrame(animate);
 	}
 
-	async function init() {
-		// Fetch carousel images from the carousel folder
-		const sponsor_gap = Math.round(window.screen.width/320);
-
-		const [query_dir, sponsors_dir, team_req, small_desc_req] = await Promise.all([fetch(`${CDN_URL}/carousel?ls`), fetch(`${CDN_URL}/carousel/sponsors?ls`), fetch(`${CDN_URL}/pages/team.json`), fetch(`${CDN_URL}/pages/small_desc.md`)]);
-		const [query_json, sponsors_json, team_data, small_desc_data] = await Promise.all([query_dir.json(), sponsors_dir.json(), team_req.json(), small_desc_req.text()]);
-		const sponsors = sponsors_json.files;
-		const images = query_json.files.filter((image: any) => image.ext === 'jpg').map((image: any) => `${CDN_URL}/carousel/${image.href}`);
-
-		team = team_data;
-		small_desc = small_desc_data;
-		carousel_images = shuffle(images);
-
-		// Calculate where to place a random image from the sponsors folder.
-		if (sponsors.length)
-			for (let j = 0; j <= sponsor_gap; j++)
-				carousel_images.splice(j*sponsor_gap, 0, `${CDN_URL}/carousel/sponsors/${sponsors[Math.round(Math.random() * (sponsors.length - 1))].href}`);
-
-		await tick();
-
-		// Start animation
+	onMount(() => {
 		offset = inital_offset;
 		lastFrame = 0;
 
 		animationFrame = requestAnimationFrame(animate);
-	}
-
-	onMount(() => {
-		init();
 		return () => cancelAnimationFrame(animationFrame);
 	});
 </script>
@@ -148,7 +109,7 @@
 <section class="carousel overflow-hidden w-full flex flex-col justify-center [--tile-w:clamp(220px,28vw,300px)] max-sm:[--tile-w:clamp(180px,60vw,240px)]">
 	<div class="[mask-image:linear-gradient(90deg,transparent,#000_4%,#000_96%,transparent)]">
 		<ul bind:this={row} aria-label="Scrolling carousel" class="carousel-row list-none flex w-max gap-2 overflow-visible py-[34px] px-[clamp(16px,5vw,48px)] m-0 [scrollbar-width:none] focus-visible:outline-none">
-			{#each [...carousel_images, ...carousel_images] as image}
+			{#each [...data.carousel_images, ...data.carousel_images] as image}
 				<CaruoselImage image={image} />
 			{/each}
 		</ul>
@@ -160,7 +121,7 @@
 	    <h2 class="text-5xl font-display text-center">What is Kiwi Youth Jam?</h2>
 		<br>
 
-        <Markdown md={small_desc} as="p" class="font-bold mb-8 text-center"></Markdown>
+        <Markdown md={data.small_desc} as="p" class="font-bold mb-8 text-center"></Markdown>
     </div>
 </section>
 
@@ -168,7 +129,7 @@
 	<h2 class="text-5xl font-bold mb-5">Meet the team</h2>
 
 	<Grid>
-		{#each team as team_member}
+		{#each data.team as team_member}
 			<GridCard name={team_member.name} image={team_member.image} description={team_member.short_description} />
 		{/each}
 	</Grid>
