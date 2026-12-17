@@ -100,15 +100,12 @@
     .doc-content :global(a) {
         color: #3b82f6;
         text-decoration: underline;
-        text-decoration-color: #93c5fd;
         text-underline-offset: 3px;
-        font-weight: 500;
-        transition: color 0.2s ease, text-decoration-color 0.2s ease;
+        font-weight: 400;
     }
 
     .doc-content :global(a:hover) {
-        color: #1d4ed8;
-        text-decoration-color: #1d4ed8;
+        color: #1d68d8;
     }
 
     .doc-content :global(a:focus-visible) {
