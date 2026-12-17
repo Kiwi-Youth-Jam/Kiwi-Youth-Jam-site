@@ -19,7 +19,7 @@ function shuffle(array: string[]) {
 export const load: PageServerLoad = async ({ params, locals, fetch }) => {
     // Fetch carousel images from the carousel folder
     let carousel_images = [];
-    const sponsor_gap = browser ? Math.round(window.screen.width/320) : 6;
+    const sponsor_gap = browser ? Math.min(Math.round(window.screen.width/320), 3) : 6;
 
     const [query_dir, sponsors_dir, team_req, small_desc_req] = await Promise.all([fetch(`${CDN_URL}/carousel?ls`), fetch(`${CDN_URL}/carousel/sponsors?ls`), fetch(`${CDN_URL}/pages/team.json`), fetch(`${CDN_URL}/pages/small_desc.md`)]);
     const [query_json, sponsors_json, team_data, small_desc_data] = await Promise.all([query_dir.json(), sponsors_dir.json(), team_req.json(), small_desc_req.text()]);
