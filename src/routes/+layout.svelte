@@ -87,8 +87,17 @@
 </style>
 
 <svelte:head>
-	<title>Kiwi Youth Jam</title>
 	<link rel="icon" href={favicon} />
+	<meta property="og:title" content="Kiwi Youth Jam">
+	<meta property="og:description" content="Kiwi Youth Jam, Proudly building and supporting the next generation of New Zealand game developers.">
+	<meta name="description" content="Kiwi Youth Jam, Proudly building and supporting the next generation of New Zealand game developers.">
+	<meta property="og:url" content="https://kiwiyouthjam.org">
+	<meta name="twitter:title" content="Kiwi Youth Jam">
+	<meta name="twitter:description" content="Kiwi Youth Jam, Proudly building and supporting the next generation of New Zealand game developers.">
+	<meta name="twitter:card" content="summary">
+	<link rel="canonical" href="https://kiwiyouthjam.org">
+
+	<title>Kiwi Youth Jam</title>
 </svelte:head>
 
 <header class="fixed top-0 left-0 right-0 z-50 py-3 px-3">
