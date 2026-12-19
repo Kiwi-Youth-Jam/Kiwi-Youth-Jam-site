@@ -31,7 +31,6 @@
 	let offset = 0;
 
 	// This is a really bad way to do things.
-	const inital_offset = 300;
 	const carousel_speed = 42;
 
 	function animate(timestamp: number) {
