@@ -2,6 +2,7 @@
 @import url('https://use.typekit.net/iec7xbv.css');
 
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
     --color-primary: #31572C;
