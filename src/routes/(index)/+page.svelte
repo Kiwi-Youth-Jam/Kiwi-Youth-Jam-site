@@ -124,13 +124,3 @@
         <Markdown md={data.small_desc} as="p" class="font-bold mb-8 text-center"></Markdown>
     </div>
 </section>
-
-<section id="meet-the-team" class="py-8 flex flex-col items-center text-(--color-text-secondary) dark:text-(--color-text-secondary-dark)">
-	<h2 class="text-5xl font-bold mb-5">Meet the team</h2>
-
-	<Grid>
-		{#each data.team as team_member}
-			<GridCard name={team_member.name} image={team_member.image} description={team_member.short_description} />
-		{/each}
-	</Grid>
-</section>

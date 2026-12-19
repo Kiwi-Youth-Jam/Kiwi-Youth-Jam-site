@@ -44,13 +44,13 @@
 		new NavbarDropdown({text: "About", navbarChildren: [
 			new NavbarLink({text: "About us", href: "/about"}),
 			new NavbarLink({text: "Contact us", href: "/contact"}),
-			new NavbarLink({text: "The team", href: "/team"}),
+			// new NavbarLink({text: "The team", href: "/team"}),
 			new NavbarLink({text: "Sponsors", href: "/sponsors"})
 		]}),
 
 		new NavbarDropdown({text: "Events", navbarChildren: [
-			new NavbarLink({text: "Our past events", href: "/events"}),
-			new NavbarLink({text: "Game Showcase", href: "/games"}),
+			// new NavbarLink({text: "Our past events", href: "/events"}),
+			// new NavbarLink({text: "Game Showcase", href: "/games"}),
 			new NavbarLink({text: "Gallery", href: "/gallery"})
 		]}),
 
@@ -61,12 +61,12 @@
 			new NavbarLink({text: 'AI policy', href: '/ai'})
 		]}),
 
-		new NavbarDropdown({text: 'For parents', navbarChildren: [
+		/* new NavbarDropdown({text: 'For parents', navbarChildren: [
 			new NavbarLink({text: 'Safe guarding', href: '/safeguarding'}),
 			new NavbarLink({text: 'For parents', href: '/parents'}),
 			new NavbarLink({text: 'In the event of an emergency', href: '/emergency'}),
 			new NavbarLink({text: 'FAQ', href: '/faq'})
-		]}),
+		]}), */
 
 		new NavbarLink({text: 'FAQ', href: '/faq'}),
 		new NavbarLink({text: "Sponsors", href: "/sponsors"})
