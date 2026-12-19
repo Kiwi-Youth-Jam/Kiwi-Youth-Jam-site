@@ -8,7 +8,6 @@
 	import '../app.css';
 
 	let { children } = $props();
-
 	let menuOpen = $state(false);
 
 	class NavbarLinkCtx {
@@ -57,7 +56,7 @@
 
 		new NavbarDropdown({text: "The boring but important stuff", navbarChildren: [
 			new NavbarLink({text: 'Privacy policy', href: '/privacy'}),
-			new NavbarLink({text: 'Code of conduct', href: '/codeofconduct'}),
+			new NavbarLink({text: 'Code of conduct', href: '/conduct'}),
 			new NavbarLink({text: 'Safe guarding', href: '/safeguarding'}),
 			new NavbarLink({text: 'AI policy', href: '/ai'})
 		]}),
@@ -87,8 +86,17 @@
 </style>
 
 <svelte:head>
-	<title>Kiwi Youth Jam</title>
 	<link rel="icon" href={favicon} />
+	<meta property="og:title" content="Kiwi Youth Jam">
+	<meta property="og:description" content="Kiwi Youth Jam, Proudly building and supporting the next generation of New Zealand game developers.">
+	<meta name="description" content="Kiwi Youth Jam, Proudly building and supporting the next generation of New Zealand game developers.">
+	<meta property="og:url" content="https://kiwiyouthjam.org">
+	<meta name="twitter:title" content="Kiwi Youth Jam">
+	<meta name="twitter:description" content="Kiwi Youth Jam, Proudly building and supporting the next generation of New Zealand game developers.">
+	<meta name="twitter:card" content="summary">
+	<link rel="canonical" href="https://kiwiyouthjam.org">
+
+	<title>Kiwi Youth Jam</title>
 </svelte:head>
 
 <header class="fixed top-0 left-0 right-0 z-50 py-3 px-3">
@@ -118,7 +126,7 @@
         <div class="flex items-center">
             <button class="md:hidden font-display text-2xl p-2 hover:text-(--color-text-hovered) hover:dark:text-(--color-text-hovered-dark) transition" onclick={() => menuOpen = !menuOpen} aria-label="Toggle navigation menu" aria-expanded={menuOpen}>{menuOpen ? '✕' : '☰'}</button>
 
-            <button onclick={() => {window.location.href=LISTMONK_SIGNUP_URL}} class="hidden md:block font-display text-l text-white p-3 hover:cursor-pointer hover:text-(--color-text-hovered) hover:dark:text-(--color-text-hovered-dark)">Sign Up</button>
+            <a href={LISTMONK_SIGNUP_URL} class="hidden md:block font-display p-2 bg-(--color-secondary) hover:bg-(--color-third) transition rounded-lg text-l text-white hover:cursor-pointer hover:text-(--color-text-hovered) hover:dark:text-(--color-text-hovered-dark)">Sign Up</a>
         </div>
 	</div>
 

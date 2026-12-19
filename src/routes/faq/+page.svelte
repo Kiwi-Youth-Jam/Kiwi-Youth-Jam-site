@@ -9,7 +9,7 @@
 
 <Header text="FAQ" />
 
-<section id="faq" class="grid grid-cols-1 md:grid-cols-2 gap-2 text-(--color-text-secondary) dark:text-(--color-text-secondary-dark)">
+<section id="faq" class="grid grid-cols-1 md:grid-cols-2 gap-2 text-(--color-text-primary) dark:text-(--color-text-primary-dark) mx-[10vw] min-[768px]:mx-[20vw] min-[1100px]:mx-[25vw] items-start">
     {#each data.faq as entry}
         <FAQEntry title={entry.title} content={entry.content} />
     {/each}

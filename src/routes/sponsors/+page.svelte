@@ -12,7 +12,7 @@
 <section id="sponsors" class="py-8 flex flex-col items-center text-(--color-text-secondary) dark:text-(--color-text-secondary-dark)">
 	<Grid>
 		{#each data.sponsors as sponsor}
-			<GridCard name={sponsor.name} image={sponsor.image} padding='py-1 px-2' href={sponsor.href} />
+			<GridCard as='a' name={sponsor.name} image={sponsor.image} padding='py-1 px-2' href={sponsor.href} />
 		{/each}
 	</Grid>
 </section>
