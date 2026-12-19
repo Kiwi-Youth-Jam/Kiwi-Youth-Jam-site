@@ -57,7 +57,7 @@
 		new NavbarDropdown({text: "The boring but important stuff", navbarChildren: [
 			new NavbarLink({text: 'Privacy policy', href: '/privacy'}),
 			new NavbarLink({text: 'Code of conduct', href: '/conduct'}),
-			new NavbarLink({text: 'Safe guarding', href: '/safeguarding'}),
+			// new NavbarLink({text: 'Safe guarding', href: '/safeguarding'}),
 			new NavbarLink({text: 'AI policy', href: '/ai'})
 		]}),
 

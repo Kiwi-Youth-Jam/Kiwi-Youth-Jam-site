@@ -11,7 +11,6 @@ const pages = [
     '/sponsors',
     '/privacy',
     '/conduct',
-    '/safeguarding',
     '/ai',
     '/faq'
 ];
