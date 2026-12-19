@@ -58,7 +58,7 @@
 	}
 
 	onMount(() => {
-		offset = inital_offset;
+		offset = window.innerWidth / 2;
 		lastFrame = 0;
 
 		animationFrame = requestAnimationFrame(animate);
