@@ -124,7 +124,7 @@
 		</nav>
 
         <div class="flex items-center">
-            <button class="md:hidden font-display text-2xl p-2 hover:text-(--color-text-hovered) hover:dark:text-(--color-text-hovered-dark) transition" onclick={() => menuOpen = !menuOpen} aria-label="Toggle navigation menu" aria-expanded={menuOpen}>{menuOpen ? '✕' : '☰'}</button>
+            <button class="md:hidden font-display text-3xl p-2 hover:text-(--color-text-hovered) hover:dark:text-(--color-text-hovered-dark) transition" onclick={() => menuOpen = !menuOpen} aria-label="Toggle navigation menu" aria-expanded={menuOpen}>{menuOpen ? '✕' : '☰'}</button>
 
             <a href={LISTMONK_SIGNUP_URL} class="hidden md:block font-display p-2 bg-(--color-secondary) hover:bg-(--color-third) transition rounded-lg text-l text-white hover:cursor-pointer hover:text-(--color-text-hovered) hover:dark:text-(--color-text-hovered-dark)">Sign Up</a>
         </div>
@@ -132,26 +132,20 @@
 
 	{#if menuOpen}
 		<div class="md:hidden mt-2 bg-(--color-nav) dark:bg-(--color-nav-dark) backdrop-blur-xl rounded-xl p-4 text-light font-display text-md relative z-10">
-			<nav class="flex flex-col">
+			<nav class="flex flex-col gap-1">
 				{#each navBar as navItem}
 					{#if navItem instanceof NavbarLink}
-						<a href={navItem.href} class="hover:text-(--color-text-hovered) hover:dark:text-(--color-text-hovered-dark) py-3 px-3 transition" onclick={() => menuOpen = false}>{navItem.text}</a>
+						<a href={navItem.href} class="hover:text-(--color-text-hovered) hover:dark:text-(--color-text-hovered-dark) transition" onclick={() => menuOpen = false}>{navItem.text}</a>
 					{/if}
 
 					{#if navItem instanceof NavbarDropdown}
-						<DropdownMenuMobile>
-							<span class="hover:text-(--color-text-hovered) select-none hover:dark:text-(--color-text-hovered-dark) transition">{navItem.text}</span>
-
-							<div class='content bg-(--color-nav-secondary) dark:bg-(--color-nav-secondary-dark) text-left shadow-2xl px-3 pb-3 rounded-b-xl flex-col gap-3 min-w-max'>
-								{#each navItem.navbarChildren as dropdownItem}
-									<DropdownMenuItem text={dropdownItem.text} href={dropdownItem.href} />
-								{/each}
-							</div>
+						<DropdownMenuMobile text={navItem.text}>
+							{#each navItem.navbarChildren as dropdownItem}
+								<DropdownMenuItem text={dropdownItem.text} href={dropdownItem.href} />
+							{/each}
 						</DropdownMenuMobile>
 					{/if}
 				{/each}
-
-				<button class="font-display text-l text-white p-3 hover:cursor-pointer hover:text-(--color-text-hovered) hover:dark:text-(--color-text-hovered-dark)">Sign Up</button>
 			</nav>
 		</div>
 	{/if}
