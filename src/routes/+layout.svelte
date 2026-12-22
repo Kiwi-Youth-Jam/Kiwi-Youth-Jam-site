@@ -124,7 +124,7 @@
 		</nav>
 
         <div class="flex items-center">
-            <button class="md:hidden font-display text-3xl p-2 hover:text-(--color-text-hovered) hover:dark:text-(--color-text-hovered-dark) transition" onclick={() => menuOpen = !menuOpen} aria-label="Toggle navigation menu" aria-expanded={menuOpen}>{menuOpen ? '✕' : '☰'}</button>
+            <button class="md:hidden text-3xl p-2 hover:text-(--color-text-hovered) hover:dark:text-(--color-text-hovered-dark) transition" onclick={() => menuOpen = !menuOpen} aria-label="Toggle navigation menu" aria-expanded={menuOpen}>{menuOpen ? 'X' : '☰'}</button>
 
             <a href={LISTMONK_SIGNUP_URL} class="hidden md:block font-display p-2 bg-(--color-secondary) hover:bg-(--color-third) transition rounded-lg text-l text-white hover:cursor-pointer hover:text-(--color-text-hovered) hover:dark:text-(--color-text-hovered-dark)">Sign Up</a>
         </div>
