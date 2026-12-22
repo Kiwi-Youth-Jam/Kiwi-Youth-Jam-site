@@ -141,7 +141,7 @@
 					{#if navItem instanceof NavbarDropdown}
 						<DropdownMenuMobile text={navItem.text}>
 							{#each navItem.navbarChildren as dropdownItem}
-								<DropdownMenuItem text={dropdownItem.text} href={dropdownItem.href} />
+								<DropdownMenuItem onclick={()=>{menuOpen = false}} text={dropdownItem.text} href={dropdownItem.href} />
 							{/each}
 						</DropdownMenuMobile>
 					{/if}
