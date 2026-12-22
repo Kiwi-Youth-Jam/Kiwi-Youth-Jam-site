@@ -12,7 +12,6 @@
 <style>
     .content {
         display: none;
-        z-index: -1;
     }
 
     .content.open {
