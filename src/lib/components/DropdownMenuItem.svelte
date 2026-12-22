@@ -1,5 +1,5 @@
 <script>
-    let { text, href } = $props();
+    let { text, href, onclick=(()=>{}) } = $props();
 </script>
 
-<a href={href} class="hover:text-(--color-text-hovered) select-none hover:dark:text-(--color-text-hovered-dark) transition">{text}</a>
+<a href={href} onclick={onclick} class="hover:text-(--color-text-hovered) select-none hover:dark:text-(--color-text-hovered-dark) transition">{text}</a>
